@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografik Jaringan Komputer - Kelas X SMK</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- 
+    Proses Perencanaan:
+    1.  Analisis Materi: Materi adalah panduan Jaringan Komputer Kelas X SMK, dibagi menjadi 4 bagian: Konsep, Perangkat, Penerapan, dan Keamanan.
+    2.  Alur Narasi: Infografik akan mengikuti 4 bagian tersebut secara berurutan, ditambah bagian perbandingan (Kabel vs Nirkabel) dan (LAN vs Internet) untuk kejelasan visual.
+    3.  Pemilihan Visualisasi (Sesuai Panduan "Infographic Charts - How to Choose" dan batasan NO SVG/Mermaid):
+        - Fungsi Jaringan (Goal: Inform/Compare): Menggunakan Donut Chart (Chart.js/Canvas) untuk menunjukkan 4 fungsi utama sebagai bagian dari satu kesatuan.
+        - LAN vs Internet (Goal: Compare): Menggunakan tabel HTML ber-style Tailwind untuk perbandingan fitur.
+        - Kabel vs Nirkabel (Goal: Compare): Menggunakan layout HTML/CSS 2 kolom (Tailwind) dengan ikon Unicode (✅/❌) untuk daftar pro/kontra. NO SVG.
+        - Perangkat Keras (Goal: Organize/Inform): Menggunakan grid card HTML/CSS (Tailwind) dengan ikon Unicode (misal: 🌐, ↔️) untuk visualisasi sederhana. NO SVG.
+        - Konfigurasi IP (Goal: Inform): Menggunakan Pie Chart (Chart.js/Canvas) untuk menunjukkan dominasi penggunaan DHCP (dinamis) vs Statis pada perangkat klien.
+        - Risiko Keamanan (Goal: Compare/Rank): Menggunakan Horizontal Bar Chart (Chart.js/Canvas) untuk membandingkan tingkat risiko dari ancaman dasar.
+        - Alur Keamanan (Goal: Organize/Process): Menggunakan Flow Chart HTML/CSS (Tailwind flexbox dan border) untuk menunjukkan 3 langkah keamanan dasar. NO SVG/Mermaid.
+    4.  Konfirmasi Batasan:
+        - NO SVG: Dikonfirmasi. Hanya menggunakan Chart.js (Canvas) dan ikon Unicode/HTML.
+        - NO Mermaid JS: Dikonfirmasi. Flowchart dibuat murni dengan HTML/CSS.
+    5.  Palet Warna: Menggunakan "Energetic & Playful" (#FF6B6B, #FFD166, #06D6A0, #118AB2, #073B4C).
+    -->
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 260px; /* Dibuat sedikit lebih pendek untuk HP/mobile kecil */
+            max-height: 350px;
+        }
+        @media (min-width: 640px) { /* sm: */
+            .chart-container {
+                height: 280px;
+            }
+        }
+        @media (min-width: 768px) { /* md: */
+            .chart-container {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100" style="color: #073B4C;">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-6xl">
+
+        <header class="text-center mb-10">
+            <h1 class="text-4xl md:text-5xl font-bold" style="color: #118AB2;">Dasar Jaringan Komputer</h1>
+            <p class="text-xl text-gray-600 mt-2">Ringkasan Materi Informatika Kelas X SMK</p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+
+            <div class="md:col-span-1 bg-white rounded-lg shadow-xl overflow-hidden p-6 flex flex-col justify-between">
+                <div>
+                    <h2 class="text-2xl font-bold mb-4" style="color: #118AB2;">Apa Itu Jaringan Komputer?</h2>
+                    <p class="mb-4 text-gray-700">Jaringan komputer adalah sekumpulan perangkat yang saling terhubung untuk berkomunikasi dan berbagi sumber daya. Ini memungkinkan kita untuk berkolaborasi dan mengakses informasi dengan mudah. Ada empat fungsi utamanya:</p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="fungsiChart"></canvas>
+                </div>
+                <p class="text-sm text-gray-600 mt-4 text-center">Visualisasi empat fungsi utama dari sebuah jaringan komputer.</p>
+            </div>
+
+            <div class="md:col-span-1 bg-white rounded-lg shadow-xl overflow-hidden p-6">
+                <h2 class="text-2xl font-bold mb-4" style="color: #118AB2;">Jaringan Lokal (LAN) vs Internet</h2>
+                <p class="mb-4 text-gray-700">Kita berinteraksi dengan dua tipe jaringan utama: LAN, yang mencakup area kecil seperti sekolah atau rumah, dan Internet, yang menghubungkan jaringan di seluruh dunia.</p>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left table-auto">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="p-3 font-semibold">Fitur</th>
+                                <th class="p-3 font-semibold" style="color: #06D6A0;">LAN</th>
+                                <th class="p-3 font-semibold" style="color: #FF6B6B;">Internet</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            <tr>
+                                <td class="p-3 font-medium">Cakupan</td>
+                                <td class="p-3">Terbatas (Gedung/Sekolah)</td>
+                                <td class="p-3">Sangat Luas (Global)</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-medium">Kepemilikan</td>
+                                <td class="p-3">Pribadi / Organisasi</td>
+                                <td class="p-3">Publik (Tidak ada pemilik)</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-medium">Contoh</td>
+                                <td class="p-3">Lab Komputer, WiFi Rumah</td>
+                                <td class="p-3">WWW, Email, Cloud</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="md:col-span-2 bg-white rounded-lg shadow-xl overflow-hidden p-6">
+                <h2 class="text-2xl font-bold mb-4 text-center" style="color: #118AB2;">Konektivitas: Kabel (Wired) vs Nirkabel (Wireless)</h2>
+                <p class="mb-6 text-gray-700 text-center max-w-3xl mx-auto">Perangkat dapat terhubung ke jaringan menggunakan kabel (wired) yang stabil atau nirkabel (wireless/WiFi) yang fleksibel. Keduanya memiliki kelebihan dan kekurangan.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="border-l-4 p-4 rounded-r-lg" style="border-color: #06D6A0; background-color: #f0fdfa;">
+                        <h3 class="text-xl font-semibold mb-3">Kabel (Wired)</h3>
+                        <ul class="space-y-2">
+                            <li class="flex items-start"><span class="text-green-600 mr-2 text-xl font-bold">✅</span> Kecepatan lebih stabil dan tinggi.</li>
+                            <li class="flex items-start"><span class="text-green-600 mr-2 text-xl font-bold">✅</span> Lebih aman dari penyadapan sinyal.</li>
+                            <li class="flex items-start"><span class="text-red-600 mr-2 text-xl font-bold">❌</span> Mobilitas terbatas (terikat kabel).</li>
+                        </ul>
+                    </div>
+                    <div class="border-l-4 p-4 rounded-r-lg" style="border-color: #FFD166; background-color: #fffbeb;">
+                        <h3 class="text-xl font-semibold mb-3">Nirkabel (Wireless)</h3>
+                        <ul class="space-y-2">
+                            <li class="flex items-start"><span class="text-green-600 mr-2 text-xl font-bold">✅</span> Mobilitas tinggi, bebas bergerak.</li>
+                            <li class="flex items-start"><span class="text-green-600 mr-2 text-xl font-bold">✅</span> Instalasi mudah dan fleksibel.</li>
+                            <li class="flex items-start"><span class="text-red-600 mr-2 text-xl font-bold">❌</span> Kecepatan tidak stabil (tergantung sinyal).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:col-span-2 bg-white rounded-lg shadow-xl overflow-hidden p-6">
+                <h2 class="text-2xl font-bold mb-6 text-center" style="color: #118AB2;">Perangkat Keras Jaringan</h2>
+                <p class="mb-6 text-gray-700 text-center max-w-3xl mx-auto">Jaringan dibangun dari berbagai perangkat keras yang memiliki fungsi spesifik, baik untuk koneksi kabel maupun nirkabel.</p>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 text-center">
+                    <div class="p-4 border border-gray-200 rounded-lg bg-gray-50">
+                        <div class="text-5xl mb-2">🔌</div>
+                        <h4 class="font-semibold">Kabel UTP</h4>
+                        <p class="text-sm text-gray-600">Media fisik penghubung</p>
+                    </div>
+                    <div class="p-4 border border-gray-200 rounded-lg bg-gray-50">
+                        <div class="text-5xl mb-2">↔️</div>
+                        <h4 class="font-semibold">Switch</h4>
+                        <p class="text-sm text-gray-600">Penghubung perangkat di LAN</p>
+                    </div>
+                    <div class="p-4 border border-gray-200 rounded-lg bg-gray-50">
+                        <div class="text-5xl mb-2">🌐</div>
+                        <h4 class="font-semibold">Router</h4>
+                        <p class="text-sm text-gray-600">Penghubung antar jaringan (ke Internet)</p>
+                    </div>
+                    <div class="p-4 border border-gray-200 rounded-lg bg-gray-50">
+                        <div class="text-5xl mb-2">📶</div>
+                        <h4 class="font-semibold">Access Point</h4>
+                        <p class="text-sm text-gray-600">Pemancar sinyal WiFi</p>
+                    </div>
+                    <div class="p-4 border border-gray-200 rounded-lg bg-gray-50 col-span-2 sm:col-span-1">
+                        <div class="text-5xl mb-2">💻</div>
+                        <h4 class="font-semibold">WiFi Adapter</h4>
+                        <p class="text-sm text-gray-600">Penerima sinyal WiFi di perangkat</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="md:col-span-1 bg-white rounded-lg shadow-xl overflow-hidden p-6 flex flex-col justify-between">
+                <div>
+                    <h2 class="text-2xl font-bold mb-4" style="color: #118AB2;">Konfigurasi Alamat IP</h2>
+                    <p class="mb-4 text-gray-700">Setiap perangkat butuh alamat unik (IP Address). Alamat ini bisa diatur manual (Statis), atau didapat otomatis (Dinamis/DHCP), yang merupakan metode paling umum untuk perangkat klien seperti laptop dan HP.</p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="ipConfigChart"></canvas>
+                </div>
+                <p class="text-sm text-gray-600 mt-4 text-center">Distribusi tipikal penggunaan konfigurasi IP pada perangkat klien.</p>
+            </div>
+
+            <div class="md:col-span-1 bg-white rounded-lg shadow-xl overflow-hidden p-6 flex flex-col justify-between">
+                 <div>
+                    <h2 class="text-2xl font-bold mb-4" style="color: #118AB2;">Risiko Keamanan Dasar</h2>
+                    <p class="mb-4 text-gray-700">Jaringan yang tidak aman memiliki banyak risiko. Ancaman paling umum adalah akses tidak sah, di mana orang lain menggunakan jaringan Anda tanpa izin, yang bisa berujung pada penyadapan data atau penyebaran malware.</p>
+                </div>
+                <div class="chart-container">
+                    <canvas id="keamananChart"></canvas>
+                </div>
+                <p class="text-sm text-gray-600 mt-4 text-center">Perbandingan tingkat risiko dari ancaman keamanan jaringan dasar.</p>
+            </div>
+
+            <div class="md:col-span-2 bg-white rounded-lg shadow-xl overflow-hidden p-6">
+                <h2 class="text-2xl font-bold mb-6 text-center" style="color: #118AB2;">Alur Mengamankan Jaringan Nirkabel</h2>
+                <p class="mb-8 text-gray-700 text-center max-w-3xl mx-auto">Mengamankan jaringan WiFi Anda adalah langkah krusial. Mulailah dengan mengubah nama default (SSID), gunakan kata sandi WPA2/WPA3 yang kuat, dan amankan perangkat fisik Anda.</p>
+                
+                <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-4">
+                    
+                    <div class="text-center p-4 border-2 border-dashed rounded-lg" style="border-color: #FF6B6B;">
+                        <div class="text-3xl mb-2">1️⃣</div>
+                        <h4 class="font-semibold">Ganti SSID</h4>
+                        <p class="text-sm text-gray-600">Ubah nama WiFi default</p>
+                    </div>
+
+                    <div class="text-4xl font-light" style="color: #118AB2;">➡️</div>
+
+                    <div class="text-center p-4 border-2 rounded-lg" style="border-color: #06D6A0;">
+                        <div class="text-3xl mb-2">2️⃣</div>
+                        <h4 class="font-semibold">Gunakan WPA2/WPA3</h4>
+                        <p class="text-sm text-gray-600">Atur kata sandi yang kuat</p>
+                    </div>
+
+                    <div class="text-4xl font-light" style="color: #118AB2;">➡️</div>
+
+                    <div class="text-center p-4 border-2 border-dashed rounded-lg" style="border-color: #FFD166;">
+                        <div class="text-3xl mb-2">3️⃣</div>
+                        <h4 class="font-semibold">Amankan Fisik</h4>
+                        <p class="text-sm text-gray-600">Jaga perangkat router</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <footer class="text-center mt-10 mb-6">
+            <a href="https://masawan1.github.io/dashboardinformatika/" 
+               class="inline-block text-white font-bold py-3 px-6 rounded-lg shadow-lg hover:bg-blue-700 transition-colors duration-300"
+               style="background-color: #118AB2; color: white;">
+                Kembali ke Dashboard
+            </a>
+        </footer>
+
+    </div>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            
+            const tooltipTitleCallback = (tooltipItems) => {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                } else {
+                    return label;
+                }
+            };
+            
+            const energeticPalette = ['#FF6B6B', '#FFD166', '#06D6A0', '#118AB2', '#073B4C'];
+
+            const fungsiData = {
+                labels: ['Berbagi Sumber Daya', 'Berbagi Data', 'Komunikasi', 'Akses Informasi'],
+                datasets: [{
+                    label: 'Fungsi Jaringan',
+                    data: [25, 25, 25, 25],
+                    backgroundColor: energeticPalette.slice(0, 4),
+                    hoverOffset: 4
+                }]
+            };
+            new Chart(document.getElementById('fungsiChart'), {
+                type: 'doughnut',
+                data: fungsiData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 15
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                title: tooltipTitleCallback
+                            }
+                        }
+                    }
+                }
+            });
+
+            const ipConfigData = {
+                labels: ['DHCP (Dinamis)', 'Statis (Manual)'],
+                datasets: [{
+                    data: [95, 5],
+                    backgroundColor: ['#06D6A0', '#073B4C'],
+                    hoverOffset: 4
+                }]
+            };
+            new Chart(document.getElementById('ipConfigChart'), {
+                type: 'pie',
+                data: ipConfigData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                             labels: {
+                                padding: 15
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                title: tooltipTitleCallback
+                            }
+                        }
+                    }
+                }
+            });
+
+            const keamananData = {
+                labels: ['Akses Tidak Sah', 'Penyadapan (Eavesdropping)', 'Malware'],
+                datasets: [{
+                    label: 'Tingkat Risiko',
+                    data: [90, 70, 60],
+                    backgroundColor: ['#FF6B6B', '#FFD166', '#118AB2'],
+                    borderColor: 'rgba(0,0,0,0)',
+                    borderWidth: 1
+                }]
+            };
+            new Chart(document.getElementById('keamananChart'), {
+                type: 'bar',
+                data: keamananData,
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                title: tooltipTitleCallback
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            });
+
+        });
+    </script>
+</body>
+</html>
+
